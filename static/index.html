@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber News Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">▌▍▎</span>
+      <h1>CYBER<span class="accent">INTEL</span></h1>
+      <span class="brand-sub">News Intelligence Dashboard</span>
+    </div>
+    <div class="feed-badges">
+      <span class="feed-badge feed-badge-rss"><span class="feed-dot feed-dot-rss"></span>RSS LIVE</span>
+      <span class="feed-badge feed-badge-ai"><span class="feed-dot feed-dot-ai"></span>GROQ FREE</span>
+    </div>
+    <div class="controls">
+      <label for="date-input" class="date-label">DATE</label>
+      <input type="date" id="date-input" />
+      <button id="scan-btn" class="btn-primary">SCAN</button>
+      <button id="refresh-btn" class="btn-ghost" title="Force re-run of the agents (ignores cache)">⟳ RESCAN</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: ranked news list -->
+    <section class="panel panel-news" id="panel-news">
+      <div class="panel-header">
+        <h2>THREAT FEED</h2>
+        <span id="news-count" class="panel-badge"></span>
+      </div>
+      <div id="news-status" class="status-block">
+        <p>Pick a date and hit <strong>SCAN</strong>.</p>
+        <p class="muted">Fetches live RSS feeds from top cybersecurity sources, then ranks stories by severity &amp; buzz.</p>
+      </div>
+      <ul id="news-list" class="news-list"></ul>
+    </section>
+
+    <div class="resize-handle" id="resize-left"></div>
+
+    <!-- CENTER: selected story analysis -->
+    <section class="panel panel-detail">
+      <div id="detail-placeholder" class="status-block">
+        <p>Select a story from the threat feed.</p>
+        <p class="muted">The Analyst agent will generate a deep analysis. Select any word in the analysis to get an instant AI explanation.</p>
+      </div>
+      <article id="detail" class="detail hidden">
+        <div class="detail-head">
+          <div class="detail-meta">
+            <span id="detail-type" class="chip chip-type"></span>
+            <span id="detail-severity" class="chip"></span>
+            <span id="detail-buzz" class="chip"></span>
+          </div>
+          <h2 id="detail-title"></h2>
+          <a id="detail-title-link" class="detail-title-link hidden" target="_blank" rel="noopener">↗ VIEW ORIGINAL ARTICLE</a>
+          <p id="detail-affected" class="muted"></p>
+        </div>
+        <section class="detail-section">
+          <h3><span class="section-no">01</span> SUMMARY — WHAT HAPPENED</h3>
+          <div id="detail-summary" class="prose"></div>
+        </section>
+        <section class="detail-section">
+          <h3><span class="section-no">02</span> DEEP TECHNICAL EXPLANATION — HOW IT HAPPENED</h3>
+          <div id="detail-technical" class="prose"></div>
+        </section>
+        <!-- Inline explanations: select any word above → its explanation stacks here -->
+        <div id="detail-explains" class="explains"></div>
+        <div id="detail-source" class="source-row hidden"></div>
+      </article>
+    </section>
+
+    <div class="resize-handle" id="resize-right"></div>
+
+    <!-- RIGHT: interactive concepts -->
+    <section class="panel panel-concepts">
+      <div class="panel-header">
+        <h2>CYBER CONCEPTS</h2>
+        <span id="concepts-count" class="panel-badge"></span>
+      </div>
+      <div id="concepts-status" class="status-block">
+        <p class="muted">Concepts from the selected story appear here. Click one for the technical explanation.</p>
+      </div>
+      <ul id="concepts-list" class="concepts-list"></ul>
+      <!-- Inline concept explanations stack here (click a concept above) -->
+      <div id="concepts-explains" class="explains"></div>
+    </section>
+  </main>
+
+  <!-- Selection explain tooltip -->
+  <div id="selection-tooltip" class="selection-tooltip hidden">
+    <button id="selection-explain-btn">↗ EXPLAIN</button>
+  </div>
+
+  <footer class="statusline">
+    <span id="agent-status">AGENTS IDLE</span>
+    <span class="statusline-right">RSS → Groq Analyst → Concept Extractor · Free tier</span>
+  </footer>
+
+  <!-- Prism: loaded before app.js so highlightCode() can colourize code blocks -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
